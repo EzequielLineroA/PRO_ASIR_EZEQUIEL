@@ -1,0 +1,23 @@
+services:
+  redmine:
+    image: redmine:latest
+    restart: always
+    ports:
+      - "8080:3000"
+    environment:
+      REDMINE_DB_MYSQL: db
+      REDMINE_DB_PASSWORD: andrade
+      REDMINE_SECRET_KEY_BASE: 44c0813cf13ba8d0cc977bed6397c77fa868bf03a09ea0ec3a37e75f937400ca3aa4eb029c319c9d8457e2eb72445f1495fd2de8e0a4f6921cd848ac535268a9
+    depends_on:
+      - db
+    volumes:
+      - /home/ezequiellineroandrade/redmine-docker/repos:/usr/src/redmine/repos
+
+  db:
+    image: mysql:8.0
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: andrade
+      MYSQL_DATABASE: redmine
+    volumes:
+      - ./mysql_data:/var/lib/mysql
